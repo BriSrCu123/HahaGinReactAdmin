@@ -1,0 +1,293 @@
+/* ========================================
+   Dashboard — Ocean Teal Glassmorphism 2026
+   (glass-card / theme vars / cardEnter live in styles/shared.css)
+   ======================================== */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1500px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   Row 1 — Welcome + Quick Actions
+   ======================================== */
+.bento-row {
+  display: grid;
+  gap: 16px;
+}
+
+.bento-row-top {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(232,250,245,0.45));
+}
+
+.welcome-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.welcome-greeting h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.welcome-date {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.welcome-status {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--text-body);
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(13,148,136,0.07), rgba(6,182,212,0.05));
+  border-radius: 12px;
+}
+
+.welcome-quick {
+  display: flex;
+  gap: 20px;
+}
+
+.quick-item { display: flex; flex-direction: column; gap: 2px; }
+.quick-value { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.quick-label { font-size: 12px; color: var(--text-muted); }
+
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 8px rgba(22,163,74,0.45);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+/* Quick Actions */
+.quick-actions-card {
+  padding: 24px;
+}
+
+.quick-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quick-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.quick-action-item:hover {
+  background: rgba(255,255,255,0.5);
+  transform: translateY(-2px);
+}
+
+.quick-action-item:active {
+  transform: scale(0.97);
+}
+
+.action-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.quick-action-item:hover .action-icon {
+  transform: scale(1.1);
+}
+
+/* ========================================
+   Stat Cards
+   ======================================== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex; align-items: center; gap: 14px; padding: 20px;
+}
+
+.stat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.stat-info { flex: 1; display: flex; flex-direction: column; }
+.stat-value { font-size: 22px; font-weight: 700; color: var(--text-heading); letter-spacing: -0.02em; }
+.stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.stat-trend { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+.stat-trend.up { color: #16a34a; background: rgba(22,163,74,0.1); }
+.stat-trend.down { color: #dc2626; background: rgba(220,38,38,0.1); }
+
+/* ========================================
+   Row 3 — Chart + Monitor + Donut
+   (positions slightly adjusted: monitor & donut swapped)
+   ======================================== */
+.bento-row-mid {
+  grid-template-columns: 1fr 220px 220px;
+}
+
+.chart-card.wide { padding: 24px; }
+
+.chart-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+}
+
+.period-tabs {
+  display: flex; gap: 3px;
+  background: rgba(255,255,255,0.45); border-radius: 8px; padding: 3px;
+}
+
+.period-tab {
+  border: none; background: transparent; padding: 5px 13px; font-size: 12px; font-weight: 500;
+  color: var(--text-muted); border-radius: 6px; cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+}
+
+.period-tab:hover { color: var(--text-body); }
+.period-tab.active { background: #fff; color: var(--primary-dark); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+.mock-chart { width: 100%; overflow: hidden; }
+.area-chart { width: 100%; height: auto; cursor: crosshair; }
+
+/* Monitor */
+.monitor-card { padding: 20px; }
+.monitor-list { display: flex; flex-direction: column; gap: 14px; }
+.monitor-row { display: flex; align-items: center; gap: 10px; }
+.monitor-label { font-size: 12px; font-weight: 600; color: var(--text-muted); width: 32px; }
+.monitor-bar-bg { flex: 1; height: 8px; border-radius: 4px; background: rgba(0,0,0,0.05); overflow: hidden; }
+.monitor-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.monitor-value { font-size: 12px; font-weight: 700; width: 36px; text-align: right; }
+
+/* Donut */
+.donut-card { padding: 20px; }
+.donut-chart { display: flex; justify-content: center; padding: 2px 0 10px; }
+.donut-legend { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-body); }
+.donut-legend span { display: flex; align-items: center; gap: 8px; }
+.donut-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+/* ========================================
+   Row 4 — Notifications + Todos + Logins
+   (positions slightly adjusted: todos & notifications swapped)
+   ======================================== */
+.bento-row-bottom {
+  grid-template-columns: 1fr 1fr 280px;
+}
+
+.card-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.card-title-row h3 { margin: 0; }
+
+/* Todo */
+.todo-card { padding: 20px; }
+.todo-count { font-size: 12px; color: var(--primary-dark); font-weight: 600; background: var(--primary-soft); padding: 2px 10px; border-radius: 12px; }
+.todo-list { display: flex; flex-direction: column; gap: 4px; }
+
+.todo-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 10px; cursor: pointer; transition: background 0.15s ease;
+}
+.todo-item:hover { background: rgba(255,255,255,0.4); }
+.todo-item.done .todo-title { text-decoration: line-through; color: var(--text-muted); }
+
+.todo-check {
+  width: 20px; height: 20px; border-radius: 6px; border: 2px solid #cbd5e1;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.todo-check.checked { background: var(--primary); border-color: var(--primary); }
+
+.todo-content { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.todo-title { font-size: 13px; font-weight: 500; color: var(--text-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.todo-deadline { font-size: 11px; color: var(--text-muted); }
+
+.priority-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+
+/* Notifications */
+.notification-card { padding: 20px; }
+.notif-list { display: flex; flex-direction: column; gap: 2px; position: relative; }
+
+.notif-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+  border-radius: 10px; transition: background 0.15s ease; position: relative;
+}
+.notif-item:hover { background: rgba(255,255,255,0.35); }
+.notif-item.read { opacity: 0.6; }
+
+.notif-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.notif-content { flex: 1; min-width: 0; }
+.notif-title { font-size: 13px; font-weight: 600; color: var(--text-body); display: block; }
+.notif-desc { font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-time { font-size: 11px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); position: absolute; top: 12px; right: 8px; }
+
+/* Logins */
+.login-card { padding: 20px; }
+.login-list { display: flex; flex-direction: column; gap: 6px; }
+
+.login-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px;
+  border-radius: 10px; transition: background 0.15s ease;
+}
+.login-item:hover { background: rgba(255,255,255,0.3); }
+
+.login-avatar { font-size: 22px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+.login-info { flex: 1; min-width: 0; }
+.login-name { font-size: 13px; font-weight: 600; color: var(--text-body); display: block; }
+.login-meta { font-size: 11px; color: var(--text-muted); display: block; }
+.login-right { text-align: right; }
+.login-ip { font-size: 11px; color: var(--text-muted); display: block; font-family: monospace; }
+.login-time { font-size: 11px; color: var(--text-muted); display: block; }
+
+/* ========================================
+   Activity Table
+   ======================================== */
+.activity-card { padding: 24px; }
+
+.activity-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.activity-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.activity-table td { padding: 12px; color: var(--text-body); border-bottom: 1px solid rgba(0,0,0,0.03); }
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 1200px) {
+  .bento-row-mid { grid-template-columns: 1fr; }
+  .bento-row-bottom { grid-template-columns: 1fr 1fr; }
+  .bento-row-top { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-row-bottom { grid-template-columns: 1fr; }
+  .welcome-top { flex-direction: column; gap: 12px; }
+}
